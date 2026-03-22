@@ -1,14 +1,14 @@
 import { useState } from 'react';
 
-function GuessInputForm() {
-  const [guess, setGuess] = useState('');
+function GuessInputForm({ onSubmit }) {
+  const [tentativeGuess, setTentativeGuess] = useState('');
 
   function handleSubmit(event) {
     event.preventDefault();
 
-    console.log({ guess });
+    onSubmit(tentativeGuess);
 
-    setGuess('');
+    setTentativeGuess('');
   }
 
   return (
@@ -24,8 +24,10 @@ function GuessInputForm() {
         pattern="[a-zA-Z]{5}"
         title="5-letter word"
         maxLength={5}
-        value={guess}
-        onChange={(event) => setGuess(normalizeGuess(event.target.value))}
+        value={tentativeGuess}
+        onChange={(event) =>
+          setTentativeGuess(normalizeGuess(event.target.value))
+        }
       />
     </form>
   );
