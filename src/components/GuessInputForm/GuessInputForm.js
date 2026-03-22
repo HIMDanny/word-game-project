@@ -22,6 +22,7 @@ function GuessInputForm() {
         type="text"
         required
         pattern="[a-zA-Z]{5}"
+        title="5-letter word"
         maxLength={5}
         value={guess}
         onChange={(event) => setGuess(normalizeGuess(event.target.value))}
