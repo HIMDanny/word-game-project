@@ -1,19 +1,25 @@
 import React from 'react';
 import { range } from '../../utils';
+import { checkGuess } from '../../game-helpers';
 
-function Guess({ value = '' }) {
+function Guess({ value = '', answer }) {
+  const result = checkGuess(value, answer) ?? [];
+
   return (
     <p className="guess">
       {range(5).map((index) => (
-        <span
+        <Cell
           key={index}
-          className="cell"
-        >
-          {value[index]}
-        </span>
+          letter={result[index]?.letter}
+          status={result[index]?.status}
+        />
       ))}
     </p>
   );
+}
+
+function Cell({ letter = '', status = '' }) {
+  return <span className={['cell', status].join(' ').trim()}>{letter}</span>;
 }
 
 export default Guess;
