@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-function GuessInputForm({ onSubmit }) {
+function GuessInputForm({ disabled = false, onSubmit }) {
   const [tentativeGuess, setTentativeGuess] = useState('');
 
   function handleSubmit(event) {
@@ -20,6 +20,7 @@ function GuessInputForm({ onSubmit }) {
       <input
         id="guess-input"
         type="text"
+        disabled={disabled}
         required
         pattern="[a-zA-Z]{5}"
         title="5-letter word"
