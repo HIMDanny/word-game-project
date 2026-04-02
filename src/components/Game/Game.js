@@ -7,6 +7,7 @@ import GuessInputForm from '../GuessInputForm';
 import GuessResults from '../GuessResults';
 import LostBanner from '../LostBanner/LostBanner';
 import WonBanner from '../WonBanner/WonBanner';
+import Keyboard from '../Keyboard/Keyboard';
 
 // Pick a random word on every pageload.
 const answer = sample(WORDS);
@@ -33,6 +34,10 @@ function Game() {
       <GuessInputForm
         disabled={isGameFinished}
         onSubmit={addGuess}
+      />
+      <Keyboard
+        guesses={guesses}
+        answer={answer}
       />
       {status === 'won' ? <WonBanner numOfGuesses={guesses.length} /> : null}
       {status === 'lost' ? <LostBanner answer={answer} /> : null}
