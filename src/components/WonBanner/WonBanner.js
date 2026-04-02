@@ -1,7 +1,8 @@
 import React from 'react';
 import Banner from '../Banner/Banner';
+import RestartGameButton from '../RestartGameButton/RestartGameButton';
 
-function WonBanner({ numOfGuesses }) {
+function WonBanner({ numOfGuesses, onRestart }) {
   return (
     <Banner status="happy">
       <p>
@@ -11,6 +12,7 @@ function WonBanner({ numOfGuesses }) {
         </strong>
         .
       </p>
+      <RestartGameButton onClick={onRestart} />
     </Banner>
   );
 }

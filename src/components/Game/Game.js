@@ -9,16 +9,25 @@ import LostBanner from '../LostBanner/LostBanner';
 import WonBanner from '../WonBanner/WonBanner';
 import Keyboard from '../Keyboard/Keyboard';
 
-// Pick a random word on every pageload.
-const answer = sample(WORDS);
-// To make debugging easier, we'll log the solution in the console.
-console.info({ answer });
-
 function Game() {
+  const [answer, setAnswer] = useState(() => {
+    const answer = sample(WORDS);
+    console.info({ answer });
+
+    return answer;
+  });
   const [guesses, setGuesses] = useState([]);
 
   function addGuess(tentativeGuess) {
     setGuesses([...guesses, tentativeGuess]);
+  }
+
+  function restartGame() {
+    const nextAnswer = sample(WORDS);
+    console.info({ answer: nextAnswer });
+
+    setAnswer(nextAnswer);
+    setGuesses([]);
   }
 
   const status = getGameStatus(guesses, answer);
@@ -39,8 +48,18 @@ function Game() {
         guesses={guesses}
         answer={answer}
       />
-      {status === 'won' ? <WonBanner numOfGuesses={guesses.length} /> : null}
-      {status === 'lost' ? <LostBanner answer={answer} /> : null}
+      {status === 'won' ? (
+        <WonBanner
+          numOfGuesses={guesses.length}
+          onRestart={restartGame}
+        />
+      ) : null}
+      {status === 'lost' ? (
+        <LostBanner
+          answer={answer}
+          onRestart={restartGame}
+        />
+      ) : null}
     </>
   );
 }
